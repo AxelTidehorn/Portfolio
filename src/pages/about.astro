@@ -166,7 +166,10 @@ import portrait from '../assets/profile/axel-tidehorn.png';
     .about-hero__eyebrow .label:last-child { display: none; }
     .about-hero h1 { font-size: clamp(60px, 17vw, 88px); margin: 34px 0 22px; }
     .intro { font-size: clamp(20px, 5.4vw, 24px); }
-    .about-portrait { width: calc(100% - 12px); margin: 0 12px 12px 0; }
+    .about-portrait { width: min(76%, 320px); margin: 0 auto 12px; }
+    /* Keep the orange offset behind the photograph, not beneath its caption. */
+    .about-portrait::before { inset: 12px -8px 40px 12px; }
+    .about-portrait figcaption { gap: 5px 10px; }
     .about-portrait figcaption .label { font-size: 9px; }
     .about-body { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 42px; }
     .about-body__aside { border-top: 1px solid var(--rule-soft); padding-top: 10px; }
