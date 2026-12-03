@@ -1,4 +1,4 @@
-import hero from '../assets/placeholders/hero.jpg';
+import hero from '../assets/photography/IMG_3418.jpeg';
 
 // Site-wide settings and homepage copy. Edit here, not in components.
 export const site = {
@@ -15,8 +15,8 @@ export const site = {
   ],
   hero: {
     image: hero,
-    alt: 'Placeholder for the homepage hero photograph',
-    placeholder: true,
+    alt: 'Black-and-white photograph looking through a dense forest, with tall trunks receding into a softly lit clearing.',
+    placeholder: false,
   },
   // PLACEHOLDER copy — replace with your own words.
   intro:

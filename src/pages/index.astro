@@ -24,7 +24,7 @@ const hero = site.hero.image;
   <section class="stage stage--intro wrap" id="intro" aria-labelledby="home-title">
     <div class="stage__layout intro-layout">
       <figure class="stage__figure">
-        <div class="stage__image">
+        <div class="stage__image stage__image--hero">
           <Image
             src={hero}
             alt={site.hero.alt}
@@ -189,6 +189,7 @@ const hero = site.hero.image;
 .stage__figure { display: grid; grid-template-rows: minmax(0, 1fr) 27px; min-height: 0; min-width: 0; margin: 0; }
 .stage__image { display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; background: var(--paper-2); }
 .stage__image img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.stage__image--hero img { object-fit: cover; object-position: center 54%; }
 .image-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding: 4px 0 0; }
 .image-caption .badge { font-size: 9px; }
 .chapter-link { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; border-top: 2px solid currentColor; padding-top: 8px; font-size: clamp(14px, 1.25vw, 19px); font-weight: 750; text-decoration: none; }
