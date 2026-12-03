@@ -4,10 +4,10 @@ summary: A collaborative open-world driving game set in a detailed 3D recreation
 disciplines: [Game development, Software, 3D graphics]
 order: 3
 featured: true
-placeholder: true
+placeholder: false
 cover:
-  src: ../../assets/placeholders/landscape-b.jpg
-  alt: Placeholder cover image — replace with an in-game screenshot
+  src: ../../../vjr.png
+  alt: Gameplay screenshot from Vrigstad Joyride, showing a red Volvo 240 driving through a stylised town centre.
 meta:
   - label: Format
     value: Browser-based open-world driving game
