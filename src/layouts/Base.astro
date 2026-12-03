@@ -45,6 +45,11 @@ const og = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : 
     <footer class="wrap">
       <div class="foot rule">
         <span class="label">© {site.name}</span>
+        <nav class="foot__socials" aria-label="Social media">
+          {site.socials.map((social) => (
+            <a class="label" href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a>
+          ))}
+        </nav>
         <span class="label">{site.url.replace('https://', '')}</span>
         <a class="label" href="#main">Top <span class="arrow-icon" aria-hidden="true">↑︎</span></a>
       </div>
@@ -56,10 +61,13 @@ const og = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : 
   main { padding-bottom: var(--space); }
   .foot {
     --rt: var(--w-div);
-    display: flex; justify-content: space-between; gap: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px 20px;
     padding-block: 16px 40px;
   }
   .foot a { text-decoration: none; }
+  .foot__socials { display: flex; align-items: center; gap: 18px; }
+  .foot__socials a:hover { color: var(--accent-ink); text-decoration: underline; }
 
   /*
    * Home is a contained presentation: the header occupies a fixed row
