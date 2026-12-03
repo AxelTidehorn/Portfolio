@@ -155,6 +155,11 @@ const hero = site.hero.image;
       </div>
       <div class="closing-layout__bottom">
         <span class="label">© {site.name}</span>
+        <nav class="closing-layout__socials" aria-label="Social media">
+          {site.socials.map((social) => (
+            <a class="label" href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a>
+          ))}
+        </nav>
         <span class="label">{site.url.replace('https://', '')}</span>
       </div>
     </div>
@@ -257,7 +262,10 @@ const hero = site.hero.image;
 /* Final panel is intentionally typographic and navigational. */
 .closing-layout { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: clamp(20px, 3.6vw, 55px); background: var(--accent); }
 .closing-layout .label { color: var(--ink); }
-.closing-layout__top, .closing-layout__bottom { display: flex; justify-content: space-between; gap: 16px; }
+.closing-layout__top, .closing-layout__bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 16px; }
+.closing-layout__socials { display: flex; align-items: center; gap: 16px; }
+.closing-layout__socials a { color: var(--ink); text-decoration: none; }
+.closing-layout__socials a:hover { text-decoration: underline; }
 .closing-layout__links { align-content: center; display: grid; width: min(100%, 950px); margin-inline: auto; }
 .closing-layout h2 { font-size: clamp(38px, 5vw, 80px); margin: 0 0 18px; }
 .closing-layout__links a { display: flex; justify-content: space-between; gap: 15px; border-top: 2px solid var(--ink); padding-block: clamp(7px, 1.4vh, 17px); font-size: clamp(23px, 3vw, 48px); font-weight: 790; font-stretch: 75%; line-height: 1.02; text-decoration: none; }
