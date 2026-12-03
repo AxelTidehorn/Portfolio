@@ -23,4 +23,8 @@ export const site = {
     'Photography first, alongside product design, mechanical engineering, software and experiments in progress.',
   // Leave empty until verified contact details exist; the About page shows a placeholder instead.
   contact: [] as { label: string; href: string }[],
+  socials: [
+    { label: 'Instagram', href: 'https://www.instagram.com/axeltidehornphotos/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/axeltidehorn/' },
+  ],
 };
