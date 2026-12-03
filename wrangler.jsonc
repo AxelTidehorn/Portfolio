@@ -6,6 +6,10 @@
     {
       "pattern": "axeltidehorn.se",
       "custom_domain": true
+    },
+    {
+      "pattern": "www.axeltidehorn.se",
+      "custom_domain": true
     }
   ],
   "assets": {
