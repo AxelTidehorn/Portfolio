@@ -22,7 +22,7 @@ const rows = [
 ---
 <Base title={title} description={summary} image={cover.src} sheet={`Projects / ${title}`}>
   <article class="wrap">
-    <a class="label back" href="/projects/">← Projects</a>
+    <a class="label back" href="/projects/"><span class="arrow-icon" aria-hidden="true">←︎</span> Projects</a>
     <header class="block">
       <div class="block__title">
         <h1>{title}</h1>
@@ -43,7 +43,7 @@ const rows = [
     <div class="body prose"><Content /></div>
 
     {links.length > 0 && (
-      <ul class="links">{links.map((l) => <li><a href={l.href} rel="noopener">{l.label} ↗</a></li>)}</ul>
+      <ul class="links">{links.map((l) => <li><a href={l.href} rel="noopener">{l.label} <span class="arrow-icon" aria-hidden="true">↗︎</span></a></li>)}</ul>
     )}
 
     {gallery.length > 0 && <Gallery images={gallery} label={`${title} — images`} />}
@@ -51,7 +51,7 @@ const rows = [
     {next.id !== entry.id && (
       <nav class="next rule" aria-label="Projects">
         <span class="label">Next project</span>
-        <a href={`/projects/${next.id}/`}>{next.data.title} →</a>
+        <a href={`/projects/${next.id}/`}>{next.data.title} <span class="arrow-icon" aria-hidden="true">→︎</span></a>
       </nav>
     )}
   </article>

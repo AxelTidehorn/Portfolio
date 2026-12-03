@@ -48,13 +48,13 @@ const hero = site.hero.image;
         <div class="intro-copy__bottom">
           <h1 id="home-title">Axel <span>Tidehorn<b>.</b></span></h1>
           <p>Photography, product design, engineering and experiments.</p>
-          <a class="chapter-link" href="/photography/">Explore photography <span aria-hidden="true">↗</span></a>
+          <a class="chapter-link" href="/photography/">Explore photography <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↗︎</span></span></a>
         </div>
       </div>
     </div>
     <div class="stage__foot">
       <span class="label">01 / {pad(total)} · Introduction</span>
-      <a class="stage__next" href={`#${nextAfterIntro}`}>Next composition <span aria-hidden="true">↓</span></a>
+      <a class="stage__next" href={`#${nextAfterIntro}`}>Next composition <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↓︎</span></span></a>
     </div>
   </section>
 
@@ -93,13 +93,13 @@ const hero = site.hero.image;
             <div class="feature-copy__bottom">
               <h2 id={`feature-title-${i + 1}`}>{work.title}</h2>
               <p>{work.summary}</p>
-              <a class="chapter-link" href={work.href}>View {isPhoto ? 'photo series' : 'project'} <span aria-hidden="true">↗</span></a>
+              <a class="chapter-link" href={work.href}>View {isPhoto ? 'photo series' : 'project'} <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↗︎</span></span></a>
             </div>
           </div>
         </div>
         <div class="stage__foot">
           <span class="label">{pad(i + 2)} / {pad(total)} · {isPhoto ? 'Photography' : 'Selected project'}</span>
-          <a class="stage__next" href={`#${nextId}`}>Next composition <span aria-hidden="true">↓</span></a>
+          <a class="stage__next" href={`#${nextId}`}>Next composition <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↓︎</span></span></a>
         </div>
       </section>
     );
@@ -126,7 +126,7 @@ const hero = site.hero.image;
                   <span class="index-list__number">{pad(pageIndex * pageSize + itemIndex + 1)}</span>
                   <strong>{work.title}</strong>
                   <span class="index-list__kind">{work.kind}</span>
-                  <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↗︎</span></span>
                 </a>
               </li>
             ))}
@@ -134,7 +134,7 @@ const hero = site.hero.image;
         </div>
         <div class="stage__foot">
           <span class="label">{pad(2 + features.length + pageIndex)} / {pad(total)} · Directory</span>
-          <a class="stage__next" href={`#${nextId}`}>Next composition <span aria-hidden="true">↓</span></a>
+          <a class="stage__next" href={`#${nextId}`}>Next composition <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↓︎</span></span></a>
         </div>
       </section>
     );
@@ -148,10 +148,10 @@ const hero = site.hero.image;
       </div>
       <div class="closing-layout__links">
         <h2 id="explore-title">Explore.</h2>
-        <a href="/photography/">Photography <span aria-hidden="true">↗</span></a>
-        <a href="/projects/">Projects <span aria-hidden="true">↗</span></a>
-        <a href="/about/">About <span aria-hidden="true">↗</span></a>
-        <a href="/gear/">Photo gear <span aria-hidden="true">↗</span></a>
+        <a href="/photography/">Photography <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↗︎</span></span></a>
+        <a href="/projects/">Projects <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↗︎</span></span></a>
+        <a href="/about/">About <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↗︎</span></span></a>
+        <a href="/gear/">Photo gear <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↗︎</span></span></a>
       </div>
       <div class="closing-layout__bottom">
         <span class="label">© {site.name}</span>
@@ -160,7 +160,7 @@ const hero = site.hero.image;
     </div>
     <div class="stage__foot">
       <span class="label">{pad(total)} / {pad(total)} · End</span>
-      <a class="stage__next" href="#intro">Back to first composition <span aria-hidden="true">↑</span></a>
+      <a class="stage__next" href="#intro">Back to first composition <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↑︎</span></span></a>
     </div>
   </section>
 </Base>

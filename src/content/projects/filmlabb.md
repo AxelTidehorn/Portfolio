@@ -6,8 +6,8 @@ order: 1
 featured: true
 placeholder: true
 cover:
-  src: ../../assets/placeholders/screenshot.jpg
-  alt: Placeholder — screenshot of the FILMLABB interface
+  src: ../../assets/projects/filmlabb.png
+  alt: FILMLABB project cover image
 meta:
   - label: Type
     value: Web application

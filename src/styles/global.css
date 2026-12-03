@@ -35,6 +35,7 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { color: var(--accent-ink); }
+.arrow-icon { font-variant-emoji: text; white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
 h1, h2, h3 {
   font-weight: 750;

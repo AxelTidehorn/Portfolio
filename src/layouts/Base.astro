@@ -46,7 +46,7 @@ const og = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : 
       <div class="foot rule">
         <span class="label">© {site.name}</span>
         <span class="label">{site.url.replace('https://', '')}</span>
-        <a class="label" href="#main">Top ↑</a>
+        <a class="label" href="#main">Top <span class="arrow-icon" aria-hidden="true">↑︎</span></a>
       </div>
     </footer>
   </body>
