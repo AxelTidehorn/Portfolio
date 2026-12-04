@@ -118,6 +118,7 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 /* Motion: arrows lean the way they lead, and pages cross-fade. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: .45s; }
   .action > span:last-child, .closing-layout__links a > span:last-child { display: inline-block; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
   .action:is(:hover, :focus-visible) > span:last-child, .closing-layout__links a:is(:hover, :focus-visible) > span:last-child { transform: translateX(6px); }
 }

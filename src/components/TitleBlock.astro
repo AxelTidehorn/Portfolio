@@ -22,30 +22,30 @@ const path = Astro.url.pathname;
 <style>
   .masthead { margin: 0 0 clamp(12px, 2vw, 28px); }
   .masthead__inner {
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; justify-content: space-between; align-items: stretch;
     gap: clamp(16px, 3vw, 48px);
     min-height: clamp(68px, 6vw, 94px);
     border-bottom: 2px solid var(--ink);
   }
-  .masthead__identity { display: inline-flex; align-items: center; flex: none; text-decoration: none; padding: 10px 0; }
+  .masthead__identity { display: inline-flex; align-items: center; flex: none; text-decoration: none; padding: 10px 0; align-self: center; }
   .masthead__mark { display: block; width: clamp(40px, 4.8vw, 62px); height: clamp(40px, 4.8vw, 62px); }
   .masthead__mark :global(svg) { width: 100%; height: 100%; }
-  .masthead__nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 48px); }
+  .masthead__nav { display: flex; align-items: stretch; gap: clamp(18px, 3vw, 48px); }
   .masthead__nav a {
-    text-decoration: none; position: relative; display: block; padding: 20px 0;
+    text-decoration: none; position: relative; display: flex; align-items: center;
     font-size: clamp(14px, 1.3vw, 17px); line-height: 1.2;
     font-weight: 680; font-stretch: 82%; letter-spacing: -0.015em;
   }
   .masthead__nav a:hover { color: var(--accent-ink); }
   .masthead__nav a[aria-current='page']::after {
-    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-    height: 4px; background: var(--accent);
+    content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+    height: 6px; background: var(--accent);
   }
   .masthead--compact .masthead__mark { width: 38px; height: 38px; }
   @media (max-width: 480px) {
     .masthead__inner { min-height: 70px; }
     .masthead__nav { gap: clamp(10px, 3vw, 20px); }
-    .masthead__nav a { font-size: 13px; padding: 22px 0; }
+    .masthead__nav a { font-size: 15px; }
     .masthead__mark { width: 38px; height: 38px; }
   }
 </style>
