@@ -118,8 +118,8 @@ const rows = toRows(items);
 
 <style>
   /* Image dimensions follow the source, not the site's arbitrary 8px grid. */
-  .gallery { display: grid; gap: clamp(36px, 7vw, 112px); }
-  .row { display: grid; gap: clamp(12px, 2.5vw, 36px); min-width: 0; }
+  .gallery { --shot-gap: clamp(12px, 2vw, 28px); display: grid; gap: var(--shot-gap); }
+  .row { display: grid; gap: var(--shot-gap); min-width: 0; }
   .row--pair { align-items: start; }
   figure { margin: 0; min-width: 0; max-width: 100%; }
   figure a { display: block; cursor: zoom-in; }

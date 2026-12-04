@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/Gallery.astro"
+        ],
+        "createdAt": "2026-12-04T10:57:39.452Z",
+        "reason": "agent: empty lightbox img in closed dialog; script sets src from data-full on open"
+      }
+    ]
+  }
+}
