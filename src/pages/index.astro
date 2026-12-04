@@ -5,126 +5,97 @@ import { site } from '../data/site';
 import { getAllWork } from '../lib/work';
 
 const all = await getAllWork();
-const features = [
-  ...all.filter((item) => item.featured && item.kind === 'Photography'),
-  ...all.filter((item) => item.featured && item.kind !== 'Photography'),
-];
-// Each feature gets a screen. A photo series is followed by the next three photographs
-// from its list, one per screen, so the photography leads before any project.
-const screens = features.flatMap((work) => {
-  const cover = { work, photo: undefined, label: work.title };
-  if (!('images' in work)) return [cover];
-  const photos = work.images.filter((image) => image.src.src !== work.cover.src.src && image.src.src !== site.hero.image.src).slice(0, 3);
-  return [cover, ...photos.map((photo) => ({ work, photo, label: 'Photograph' }))];
-});
-const total = screens.length + 2;
-const pad = (n: number) => String(n).padStart(2, '0');
-const nextAfterIntro = screens.length ? 'feature-1' : 'explore';
-const nextTitle = (i: number) => screens[i]?.label ?? 'Explore';
+const series = all.flatMap((work) => ('images' in work && work.featured ? [work] : []));
+const projects = all.flatMap((work) => ('links' in work ? [work] : []));
+const featured = projects.filter((work) => work.featured);
+const others = projects.filter((work) => !work.featured);
 const hero = site.hero.image;
-// Frames follow each image's own proportions, so nothing is ever cropped.
-const ratio = (image: { width: number; height: number }) => `--ratio: ${image.width} / ${image.height}`;
+// Width follows each photograph's proportions, so a row lines up without cropping.
+const ratio = (image: { width: number; height: number }) => `--r: ${(image.width / image.height).toFixed(4)}`;
 ---
 <Base image={hero} sheet="Index">
-  <section class="stage stage--intro wrap" id="intro" aria-labelledby="home-title">
-    <div class="stage__layout intro-layout">
-      <div class="stage__image stage__image--hero" style={ratio(hero)}>
-        <a href="/photography/" tabindex="-1">
-          <Image
-            src={hero}
-            alt={site.hero.alt}
-            widths={[800, 1200, 1800, 2400, 3000]}
-            sizes="(min-width: 760px) and (min-aspect-ratio: 1/1) 70vw, 100vw"
-            quality={86}
-            loading="eager"
-            fetchpriority="high"
-          />
-        </a>
+  <div class="wrap home">
+    <section class="intro" aria-labelledby="home-title">
+      <a class="intro__photo" href="/photography/">
+        <Image src={hero} alt={site.hero.alt} widths={[800, 1200, 1800, 2400]} sizes="(min-width: 900px) 66vw, 100vw" quality={86} loading="eager" fetchpriority="high" />
+      </a>
+      <div class="intro__copy">
+        <span class="label">Based in Sweden</span>
+        <h1 id="home-title">Axel <span>Tidehorn<b>.</b></span></h1>
+        <p>Photography, product design, engineering and experiments.</p>
+        <nav aria-label="On this page">
+          <a class="action" href="#photography">Photography <span aria-hidden="true">↓︎</span></a>
+          <a class="action" href="#projects">Projects <span aria-hidden="true">↓︎</span></a>
+        </nav>
       </div>
-      <div class="intro-copy">
-        <div class="intro-copy__top">
-          <span class="label">Based in Sweden</span>
-          <a class="label" href="/photography/selected-photographs/">Forest, black and white · Selected photographs</a>
-          {site.hero.placeholder && <span class="badge">Placeholder</span>}
-        </div>
-        <div class="intro-copy__bottom">
-          <h1 id="home-title">Axel <span>Tidehorn<b>.</b></span></h1>
-          <p>Photography, product design, engineering and experiments.</p>
-          <a class="chapter-link" href="/photography/">Explore photography <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">→︎</span></span></a>
-        </div>
-      </div>
-    </div>
-    <div class="stage__foot">
-      <span class="label">01 / {pad(total)} <span class="stage__kind">· Introduction</span></span>
-      <a class="stage__next" href={`#${nextAfterIntro}`}>Next: {nextTitle(0)} <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↓︎</span></span></a>
-    </div>
-  </section>
+    </section>
 
-  {screens.map(({ work, photo }, i) => {
-    const nextId = i + 1 < screens.length ? `feature-${i + 2}` : 'explore';
-    if (photo) {
-      return (
-        <section class="stage wrap" id={`feature-${i + 1}`} aria-label={`Photograph from ${work.title}`}>
-          <div class="stage__layout stage__image" style={ratio(photo.src)}>
-            <a href={work.href} tabindex="-1">
-              <Image src={photo.src} alt={photo.alt} widths={[480, 800, 1200, 1800, 2400]} sizes="100vw" quality={86} loading="lazy" />
-            </a>
+    <section id="photography" aria-labelledby="photography-title">
+      <header class="head">
+        <h2 id="photography-title">Photography<b aria-hidden="true">.</b></h2>
+        <div class="head__side">
+          <span class="label">{series.reduce((n, work) => n + work.images.length, 0)} photographs</span>
+          <a class="action" href="/photography/">View all photographs <span aria-hidden="true">→︎</span></a>
+        </div>
+      </header>
+      {series.map((work) => (
+        <div class="series">
+          <div class="series__head">
+            <h3>{work.title}</h3>
+            <p>{work.summary}</p>
           </div>
-          <div class="stage__foot">
-            <span class="label">{pad(i + 2)} / {pad(total)} <a href={work.href}>{work.title}</a></span>
-            <a class="stage__next" href={`#${nextId}`}>Next: {nextTitle(i + 1)} <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↓︎</span></span></a>
-          </div>
-        </section>
-      );
-    }
-    const isPhoto = work.kind === 'Photography';
-    const wide = work.cover.src.width / work.cover.src.height > 1.6;
-    const template = isPhoto ? 'poster' : wide ? 'band' : 'offset';
-    const status = 'status' in work ? work.status : undefined;
-    // A project's first link is the live thing itself.
-    const live = 'links' in work ? work.links[0] : undefined;
-    return (
-      <section
-        class:list={['stage', 'stage--feature', `stage--${template}`, { 'stage--ink': template === 'band' && features.indexOf(work) % 2 === 0 }, 'wrap']}
-        id={`feature-${i + 1}`}
-        aria-labelledby={`feature-title-${i + 1}`}
-      >
-        <div class="stage__layout feature-layout">
-          <div class="stage__image" style={ratio(work.cover.src)}>
-            <a href={work.href} tabindex="-1">
-              <Image
-                src={work.cover.src}
-                alt={work.cover.alt}
-                widths={[480, 800, 1200, 1600, 2000]}
-                sizes={`(max-width: 900px) 100vw, ${{ poster: 76, band: 94, offset: 66 }[template]}vw`}
-                quality={86}
-                loading="lazy"
-              />
-            </a>
-          </div>
-          <div class="feature-copy">
-            {work.placeholder && <span class="badge">Placeholder</span>}
-            <div class="feature-copy__bottom">
-              <h2 id={`feature-title-${i + 1}`}>{work.title}</h2>
-              <p>{work.summary}</p>
-              {status && <span class="label feature-copy__status">Status: {status}</span>}
-              <div class="feature-copy__links">
-                <a class="chapter-link" href={work.href}>View {isPhoto ? 'photo series' : 'project'} <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">→︎</span></span></a>
-                {live && <a class="chapter-link" href={live.href}>{live.label} <span class="arrow-icon" aria-hidden="true">↗︎</span></a>}
-              </div>
+          <ul class="strip">
+            {work.images.filter((image) => image.src.src !== hero.src).slice(0, 4).map((image) => (
+              <li style={ratio(image.src)}>
+                <a href={work.href}>
+                  <Image src={image.src} alt={image.alt} widths={[400, 600, 900, 1200]} sizes="(min-width: 900px) 25vw, 50vw" quality={86} loading="lazy" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <header class="head">
+        <h2 id="projects-title">Projects<b aria-hidden="true">.</b></h2>
+        <div class="head__side">
+          <span class="label">{projects.length} projects</span>
+          <a class="action" href="/projects/">View all projects <span aria-hidden="true">→︎</span></a>
+        </div>
+      </header>
+      {featured.map((work) => (
+        <article class="project">
+          <a class="project__image" href={work.href} tabindex="-1">
+            <Image src={work.cover.src} alt={work.cover.alt} widths={[480, 800, 1200, 1600]} sizes="(min-width: 900px) 64vw, 100vw" quality={86} loading="lazy" />
+          </a>
+          <div class="project__copy">
+            <h3>{work.title}</h3>
+            <p>{work.summary}</p>
+            {work.status && <span class="label">Status: {work.status}</span>}
+            <div class="project__links">
+              <a class="action" href={work.href}>View project <span aria-hidden="true">→︎</span></a>
+              {work.links[0] && <a class="action" href={work.links[0].href}>{work.links[0].label} <span aria-hidden="true">↗︎</span></a>}
             </div>
           </div>
-        </div>
-        <div class="stage__foot">
-          <span class="label">{pad(i + 2)} / {pad(total)} <span class="stage__kind">· {isPhoto ? 'Photography' : 'Selected project'}</span></span>
-          <a class="stage__next" href={`#${nextId}`}>Next: {nextTitle(i + 1)} <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↓︎</span></span></a>
-        </div>
-      </section>
-    );
-  })}
+        </article>
+      ))}
+      <h3 class="others">Other projects</h3>
+      <ul class="list">
+        {others.map((work) => (
+          <li>
+            <a class="row" href={work.href}>
+              <strong>{work.title}</strong>
+              <span class="row__side label">{work.status}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  <section class="stage stage--closing wrap" id="explore" aria-labelledby="explore-title">
-    <div class="stage__layout closing-layout">
+    <section class="closing" aria-labelledby="explore-title">
+    <div class="closing-layout">
       <div class="closing-layout__top">
         <span class="label">Axel Tidehorn / Index</span>
         <span class="label">Photography first. Everything else alongside it.</span>
@@ -146,101 +117,66 @@ const ratio = (image: { width: number; height: number }) => `--ratio: ${image.wi
         <span class="label">{site.url.replace('https://', '')}</span>
       </div>
     </div>
-    <div class="stage__foot">
-      <span class="label">{pad(total)} / {pad(total)} <span class="stage__kind">· End</span></span>
-      <a class="stage__next" href="#intro">Back to top <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">↑︎</span></span></a>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>
 
-<script>
-  // Move between screens without adding history entries. The hash is replaced,
-  // so coming Back from another page still lands on the same screen.
-  document.querySelectorAll<HTMLAnchorElement>('.stage__next').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      const target = document.getElementById(link.hash.slice(1));
-      if (!target || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      target.tabIndex = -1;
-      target.focus({ preventScroll: true });
-      target.scrollIntoView();
-      history.replaceState(history.state, '', link.hash === '#intro' ? location.pathname : link.hash);
-    });
-  });
-</script>
-
 <style>
+/* One grid: a 2/3 field and a 1/3 column. Every side note, status and action starts on that axis.
+   Type has four roles only: section word, title (condensed heavy), text (regular), data (mono). */
+.home { --pad: clamp(16px, 2.4vw, 36px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 4vw, 56px); }
+.home section { scroll-margin-top: 16px; }
 
-/* One composition per screen below the header. Short viewports flow instead (end of file). */
-.stage {
-  height: calc(100svh - var(--presentation-header-height));
-  height: calc(100dvh - var(--presentation-header-height));
-  padding-block: clamp(7px, 1.2vh, 14px) 6px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto;
-  scroll-snap-align: start;
-}
-.stage:focus { outline: none; }
-.stage__layout { min-height: 0; min-width: 0; }
-.stage__foot {
-  display: flex; justify-content: space-between; align-items: center;
-  border-top: 1px solid var(--ink); gap: 8px;
-}
-.stage__next { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font: 500 12px/1.2 var(--font-mono); text-decoration: none; white-space: nowrap; }
-.stage__next:hover { text-decoration: underline; }
-/* The image is positioned so it can never push the copy out; contain means never cropped. */
-.stage__image { position: relative; min-width: 0; min-height: 0; }
-.stage__image a { position: absolute; inset: 0; }
-.stage__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.chapter-link { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; border-top: 2px solid currentColor; font-size: clamp(15px, 1.25vw, 19px); font-weight: 750; text-decoration: none; }
-.chapter-link:hover { color: inherit; text-decoration: underline; }
+h1, h2, h3, .list strong { font-weight: 820; font-stretch: 68%; letter-spacing: -.015em; }
+h3, .list strong { font-size: clamp(28px, 3vw, 44px); line-height: 1; margin: 0 0 8px; }
+p { margin: 0; font-size: 17px; line-height: 1.4; }
+.action { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; border-top: 2px solid currentColor; font-size: 17px; font-weight: 700; text-decoration: none; }
+.action:hover { color: inherit; text-decoration: underline; }
 
-/* Introduction: the whole photograph, with the colophon in whatever room is left. */
-.intro-layout { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
-.intro-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; padding-top: 10px; border-top: 10px solid var(--accent); }
-.intro-copy__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
-.intro-copy h1 { font-size: clamp(40px, 4.4vw, 76px); line-height: .9; letter-spacing: -.04em; font-weight: 810; font-stretch: 73%; margin: 0 0 12px; }
-.intro-copy h1 b { color: var(--accent); font-weight: inherit; }
-.intro-copy p { margin: 0 0 12px; font-size: clamp(16px, 1.6vw, 23px); line-height: 1.2; font-weight: 610; }
-@media (min-width: 760px) and (min-aspect-ratio: 1/1) {
-  .intro-layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 28%); grid-template-rows: minmax(0, 1fr); gap: clamp(16px, 2vw, 32px); }
-  .intro-layout .stage__image img { object-position: left center; }
-  .intro-copy h1 span { display: block; }
-}
+.intro { display: grid; grid-template-columns: minmax(0, 1fr); }
+.intro__photo img { width: 100%; height: auto; }
+.intro__copy { display: flex; flex-direction: column; gap: 16px; padding: var(--pad); background: var(--accent); }
+.intro__copy .label { color: var(--ink); }
+.intro h1 { font-size: clamp(44px, 5vw, 80px); line-height: .9; margin: auto 0 0; }
+.intro h1 span { display: block; }
+.intro h1 b { color: var(--paper); font-weight: inherit; }
 
-/* Photography: large image and narrow editorial rail. */
-.stage--poster .feature-layout { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(250px, .9fr); gap: clamp(10px, 1.5vw, 24px); }
-.stage--poster .feature-copy { border-left: 10px solid var(--accent); display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: clamp(15px, 2vw, 30px); }
-.stage--poster .feature-copy h2 { font-size: clamp(30px, 2.8vw, 52px); letter-spacing: -.04em; line-height: .95; margin: 0 0 18px; overflow-wrap: anywhere; }
-.stage--poster .feature-copy p { margin: 0 0 26px; font-size: clamp(16px, 1.4vw, 21px); line-height: 1.25; }
+/* Section openers: the rule is black over the 2/3 field and orange over the 1/3 column,
+   marking the grid everything below is set on. The orange full stop matches the name and "Explore." */
+.head { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--ink); }
+.head h2 { margin: 0; padding: 14px 0 12px; border-top: 14px solid var(--ink); font-size: clamp(50px, 8.6vw, 136px); line-height: .88; letter-spacing: -.03em; font-stretch: 66%; }
+.head h2 b { color: var(--accent); font-weight: inherit; }
+.head__side { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; border-top: 6px solid var(--accent); padding-top: 10px; }
+.series__head { padding: 14px 0 18px; }
 
-/* Narrow project images: dark material block left, image right. */
-.stage--offset .feature-layout { display: grid; grid-template-columns: minmax(245px, .85fr) minmax(0, 1.85fr); gap: clamp(12px, 2vw, 32px); }
-.stage--offset .stage__image { grid-column: 2; grid-row: 1; }
-.stage--offset .feature-copy { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: clamp(17px, 2.3vw, 36px); background: var(--ink); color: var(--paper); border-top: clamp(12px, 2vw, 28px) solid var(--accent); }
-.stage--offset .feature-copy h2 { font-size: clamp(34px, 3.7vw, 68px); letter-spacing: -.04em; line-height: .95; margin: 0 0 19px; }
-.stage--offset .feature-copy p { font-size: clamp(16px, 1.4vw, 22px); line-height: 1.23; margin: 0 0 25px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.row__side { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
 
-/* Wide images: image over a full-width title strip. */
-.stage--band .feature-layout { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 9px; }
-.stage--band .feature-copy { display: flex; flex-direction: column; gap: 8px; padding: clamp(15px, 2vw, 28px); background: var(--paper-2); border-bottom: 10px solid var(--accent); }
-.stage--band .feature-copy__bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: end; gap: 8px 24px; }
-.stage--band .feature-copy h2 { font-size: clamp(31px, 3.7vw, 64px); margin: 0; line-height: .94; grid-row: 1 / 3; }
-.stage--band .feature-copy p { font-size: clamp(15px, 1.35vw, 21px); line-height: 1.25; margin: 0; }
-.stage--band .feature-copy__links { grid-column: 2; }
-.feature-copy__links { display: flex; flex-wrap: wrap; column-gap: 24px; }
-.feature-copy__links .chapter-link { flex: 1 1 170px; }
-.feature-copy__status { display: block; margin-bottom: 8px; color: inherit; }
-.stage--ink .feature-copy { background: var(--ink); color: var(--paper); }
-.feature-copy .badge { align-self: flex-start; }
+.strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.strip li { flex: var(--r) 1 0; min-width: 0; }
+.strip img { width: 100%; height: auto; }
 
-/* Final panel: the one large orange field. */
-.closing-layout { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: clamp(20px, 3.6vw, 55px); background: var(--accent); }
+.project { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 12px; background: var(--ink); color: var(--paper); }
+.project__image { align-self: center; }
+.project__image img { width: 100%; height: auto; }
+.project__copy { display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: var(--pad); }
+.project__copy h3 { margin: 0; }
+.project__copy .label { color: var(--paper); }
+
+h3.others { margin: 40px 0 0; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.list { margin: 0; padding: 0; list-style: none; }
+.list a { align-items: center; gap: 4px; min-height: 64px; padding: 10px 0; border-bottom: 1px solid var(--rule-soft); text-decoration: none; }
+.list strong { font-size: clamp(22px, 2.2vw, 32px); }
+
+.intro__copy :focus-visible { outline-color: var(--ink); }
+.project__copy :focus-visible { outline-color: var(--paper); }
+
+/* Final panel, as in the original design. It carries the footer links. */
+.closing-layout { display: grid; gap: clamp(32px, 6vw, 80px); padding: clamp(20px, 3.6vw, 55px); background: var(--accent); }
 .closing-layout .label { color: var(--ink); }
 .closing-layout__top, .closing-layout__bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 16px; }
 .closing-layout__socials { display: flex; align-items: center; gap: 16px; }
-.closing-layout__socials a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); text-decoration: none; }
+.closing-layout__socials a { color: var(--ink); text-decoration: none; }
 .closing-layout__socials a:hover { text-decoration: underline; }
 .closing-layout__links { align-content: center; display: grid; width: min(100%, 950px); margin-inline: auto; }
 .closing-layout h2 { font-size: clamp(38px, 5vw, 80px); margin: 0 0 18px; }
@@ -248,42 +184,19 @@ const ratio = (image: { width: number; height: number }) => `--ratio: ${image.wi
 .closing-layout__links a:last-child { border-bottom: 2px solid var(--ink); }
 .closing-layout__links a:hover { color: var(--ink); text-decoration: underline; }
 
-/* Focus rings that stay visible on dark and orange surfaces. */
-.stage--ink .feature-copy :focus-visible, .stage--offset .feature-copy :focus-visible { outline-color: var(--paper); }
 .closing-layout :focus-visible { outline-color: var(--ink); }
+:global(body:has(.closing) > footer.wrap) { display: none; }
 
-@media (max-width: 900px) {
-  .stage--poster .feature-layout, .stage--offset .feature-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
-  .stage--offset .stage__image { grid-column: 1; grid-row: 1; }
-  .stage--offset .feature-copy { grid-column: 1; grid-row: 2; padding: clamp(12px, 2vw, 20px); border-top-width: 8px; }
-  .stage--poster .feature-copy { border-left: 0; border-top: 8px solid var(--accent); padding: clamp(12px, 2vw, 22px) 0 12px; }
-  .stage--poster .feature-copy h2, .stage--offset .feature-copy h2 { font-size: clamp(28px, 5vw, 49px); margin-bottom: 8px; }
-  .stage--poster .feature-copy p, .stage--offset .feature-copy p { font-size: 16px; margin-bottom: 12px; }
+@media (min-width: 900px) {
+  .head__side { border-top-width: 14px; padding-left: var(--pad); }
+  .intro, .project, .row, .head { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .row { column-gap: 0; }
+  .row__side { padding-left: var(--pad); }
+  .intro__photo img { height: 100%; object-fit: contain; }
 }
-
-@media (max-width: 600px) {
-  .stage { padding-block: 6px 0; }
-  .stage__foot .label, .stage__next { font-size: 12px; }
-  .stage__next { min-height: 44px; }
-  .stage__kind { display: none; }
-  .intro-copy h1 { font-size: clamp(34px, 10vw, 48px); }
-  .intro-copy p { font-size: 15px; margin-bottom: 8px; }
-  .stage--band .feature-copy { padding: 12px 14px; border-bottom-width: 6px; }
-  .stage--band .feature-copy__bottom { display: block; }
-  .stage--poster .feature-copy h2, .stage--offset .feature-copy h2, .stage--band .feature-copy h2 { font-size: clamp(26px, 7.5vw, 34px); margin: 0 0 6px; }
-  .stage--poster .feature-copy p, .stage--offset .feature-copy p, .stage--band .feature-copy p { font-size: 15px; line-height: 1.3; margin: 0 0 8px; }
+@media (max-width: 599px) {
   .closing-layout { padding: 16px; }
-  .closing-layout h2 { font-size: 36px; }
   .closing-layout__links a { font-size: 25px; }
+  .strip li { flex-basis: calc(var(--r) * 120px); }
 }
-@media (pointer: coarse) {
-  .stage__next, .closing-layout__socials a { min-height: 44px; }
-}
-
-/* Short or zoomed viewports: let content flow so nothing is clipped. */
-@media (max-height: 640px) {
-  .stage { height: auto; }
-  .stage .stage__image { aspect-ratio: var(--ratio); width: 100%; max-height: 75svh; align-self: center; }
-}
-
 </style>

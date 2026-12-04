@@ -36,10 +36,10 @@ const og = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : 
     {og && <meta property="og:image" content={new URL(og.src, Astro.site)} />}
     <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'} />
   </head>
-  <body class:list={{ quiet: compact, 'homepage-presentation': sheet === 'Index' }}>
+  <body class:list={{ quiet: compact }}>
     <a class="skip" href="#main">Skip to content</a>
     <TitleBlock compact={compact} sheet={sheet} />
-    <main id="main" tabindex="-1">
+    <main id="main">
       <slot />
     </main>
     <footer class="wrap">
@@ -54,24 +54,11 @@ const og = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : 
         <a class="label" href="#main">Top <span class="arrow-icon" aria-hidden="true">↑︎</span></a>
       </div>
     </footer>
-    <script>
-        // The homepage scrolls inside <main>, so keys pressed with nothing focused would do nothing.
-        const main = document.getElementById('main')!;
-        const isHome = document.body.classList.contains('homepage-presentation');
-        const steps: Record<string, number> = { ArrowDown: 0.1, ArrowUp: -0.1, PageDown: 1, PageUp: -1, ' ': 1, Home: -99, End: 99 };
-        document.addEventListener('keydown', (event) => {
-          if (!isHome || event.target !== document.body || event.altKey || event.ctrlKey || event.metaKey || !(event.key in steps)) return;
-          event.preventDefault();
-          const direction = event.key === ' ' && event.shiftKey ? -1 : 1;
-          main.scrollBy({ top: direction * steps[event.key] * main.clientHeight });
-        });
-      </script>
   </body>
 </html>
 
 <style>
   main { padding-bottom: var(--space); }
-  main:focus { outline: none; }
   .foot {
     --rt: var(--w-div);
     display: flex; justify-content: space-between; align-items: center;
@@ -81,39 +68,4 @@ const og = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : 
   .foot a { text-decoration: none; }
   .foot__socials { display: flex; align-items: center; gap: 18px; }
   .foot__socials a:hover { color: var(--accent-ink); text-decoration: underline; }
-
-  /*
-   * Home is a contained presentation: the header occupies a fixed row
-   * and main owns the ONLY vertical scrollport below it. Snapping the
-   * root document previously left slides partially behind the header.
-   */
-  :global(html:has(body.homepage-presentation)) {
-    --presentation-header-height: clamp(68px, 7svh, 84px);
-    height: 100%;
-    overflow: hidden;
-  }
-  :global(body.homepage-presentation) {
-    display: flex;
-    flex-direction: column;
-    height: 100svh;
-    height: 100dvh;
-    overflow: hidden;
-  }
-  :global(body.homepage-presentation) main {
-    flex: 1 1 auto;
-    min-height: 0;
-    padding-bottom: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    scroll-snap-type: y proximity;
-    scroll-padding-block: 0;
-  }
-  :global(body.homepage-presentation) > footer.wrap { display: none; }
-
-  /* On short viewports, the individual slide contents can flow and be read
-     in full rather than being clipped to a screen-height rectangle. */
-  @media (max-height: 640px), (prefers-reduced-motion: reduce) {
-    :global(body.homepage-presentation) main { scroll-snap-type: none; }
-  }
 </style>

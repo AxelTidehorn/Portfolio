@@ -60,7 +60,7 @@ Optional short statement about the series (Markdown).
 
 Gallery layout follows the images: landscapes stand alone at full width, two consecutive portraits are paired side by side at equal height. Reorder `images` to change the sequence.
 
-**Homepage photographs:** after a featured series' cover, the homepage shows the next three images in its `images` list, one per screen. Reorder the list to change them.
+**Homepage photographs:** the homepage shows the first four images of each featured series' `images` list (skipping the hero). Reorder the list to change them.
 
 **Homepage hero:** change the import and `alt` in `src/data/site.ts` and set `placeholder: false`.
 
