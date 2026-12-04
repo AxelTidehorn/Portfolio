@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import portrait from '../assets/profile/axel-tidehorn.png';
 ---
-<Base title="About" description={`About ${site.name}, photographer and design engineer.`} sheet="About">
+<Base title="About" description={`About ${site.name}, photographer and design engineer.`}>
   <div class="wrap about">
     <SectionHead title="About" />
     <div class="about-hero">
@@ -39,9 +39,9 @@ import portrait from '../assets/profile/axel-tidehorn.png';
         <p>This site is a selection of photographs, ongoing projects, and ideas taking shape. Some are finished, some are very much works in progress.</p>
 
         <div class="about__links">
-          <a href="/photography/">Photography <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">→︎</span></span></a>
-          <a href="/projects/">Projects <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">→︎</span></span></a>
-          <a href="/gear/">Photography gear <span aria-hidden="true"><span class="arrow-icon" aria-hidden="true">→︎</span></span></a>
+          <a class="action" href="/photography/">Photography <span aria-hidden="true">→︎</span></a>
+          <a class="action" href="/projects/">Projects <span aria-hidden="true">→︎</span></a>
+          <a class="action" href="/gear/">Photography gear <span aria-hidden="true">→︎</span></a>
         </div>
 
         {site.contact.length > 0 && (
@@ -111,21 +111,7 @@ import portrait from '../assets/profile/axel-tidehorn.png';
   }
   .about-body__aside { margin: 0; font-size: clamp(32px, 3.4vw, 52px); font-weight: 820; font-stretch: 68%; line-height: 1; }
   .about-prose { max-width: 760px; }
-  .about__links {
-    margin: 32px 0 0;
-    border-top: 2px solid var(--rule);
-  }
-  .about__links a {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    border-bottom: 1px solid var(--rule-soft);
-    padding: 13px 0;
-    text-decoration: none;
-    font-weight: 650;
-    font-size: 19px;
-  }
-  .about__links a:hover { color: var(--accent-ink); }
+  .about__links { display: grid; gap: 4px; margin-top: 32px; }
   @media (max-width: 899px) {
     .about-hero {
       grid-template-columns: minmax(0, 1fr);
@@ -144,6 +130,5 @@ import portrait from '../assets/profile/axel-tidehorn.png';
     .about-body { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 42px; }
     .about-prose { font-size: 16px; }
     .about__links { margin-top: 28px; }
-    .about__links a { font-size: 17px; }
   }
 </style>

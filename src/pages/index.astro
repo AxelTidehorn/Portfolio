@@ -14,7 +14,7 @@ const hero = site.hero.image;
 // Width follows each photograph's proportions, so a row lines up without cropping.
 const ratio = (image: { width: number; height: number }) => `--r: ${(image.width / image.height).toFixed(4)}`;
 ---
-<Base image={hero} sheet="Index">
+<Base image={hero}>
   <div class="wrap home">
     <section class="intro" aria-labelledby="home-title">
       <a class="intro__photo" href="/photography/">

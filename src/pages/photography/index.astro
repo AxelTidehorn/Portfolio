@@ -7,7 +7,7 @@ import { getSeries } from '../../lib/work';
 const series = await getSeries();
 const lead = series[0];
 ---
-<Base title="Photography" description="Photographic series by Axel Tidehorn." sheet="Photography" image={lead?.data.cover.src}>
+<Base title="Photography" description="Photographic series by Axel Tidehorn." image={lead?.data.cover.src}>
   <div class="wrap">
     <SectionHead title="Photography">
       <span class="label">{series.reduce((n, entry) => n + entry.data.images.length, 0)} photographs</span>

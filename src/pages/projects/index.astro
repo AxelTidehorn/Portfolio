@@ -6,7 +6,7 @@ import { getProjects } from '../../lib/work';
 
 const projects = await getProjects();
 ---
-<Base title="Projects" description="Product design, engineering, software and experiments by Axel Tidehorn." sheet="Projects">
+<Base title="Projects" description="Product design, engineering, software and experiments by Axel Tidehorn.">
   <div class="wrap">
     <SectionHead title="Projects">
       <span class="label">{projects.length} projects</span>
@@ -19,7 +19,6 @@ const projects = await getProjects();
           kind={[...p.data.disciplines, p.data.status].filter(Boolean).join(' · ')}
           summary={p.data.summary}
           cover={p.data.cover}
-          uniformCover
           placeholder={p.data.placeholder}
         />
       ))}

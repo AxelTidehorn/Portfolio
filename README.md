@@ -1,6 +1,6 @@
 # axeltidehorn.se
 
-Photography-led personal portfolio. Static site built with [Astro](https://astro.build), deployable to Cloudflare Pages.
+Photography-led personal portfolio. Static site built with [Astro](https://astro.build), deployed as a Cloudflare Worker with static assets.
 
 ```bash
 npm install
@@ -18,12 +18,12 @@ npm test          # unit tests (node --test)
 | `src/content/photography/*.md` | One file per photographic series. |
 | `src/content/projects/*.md` | One file per project. Markdown body = project write-up. |
 | `src/content.config.ts` | Schema for both collections (fields and defaults). |
-| `src/assets/` | Images (optimised at build time). `placeholders/` holds temporary images. |
+| `src/assets/` | Images (optimised at build time). `placeholders/` holds stand-in covers for unfinished projects. |
 | `src/assets/brand/LogoB.svg` | The original logo, inlined unchanged in the header. |
-| `src/components/` | `TitleBlock` (header), `Gallery` (+ lightbox), `WorkCard`, `Logo`. |
+| `src/components/` | `TitleBlock` (header), `SectionHead` (page and section openers), `Gallery` (+ lightbox), `WorkCard`, `Logo`. |
 | `src/layouts/Base.astro` | HTML shell, SEO/meta tags, header, footer. |
-| `src/pages/` | Routes: `/`, `/photography/`, `/photography/<series>/`, `/projects/`, `/projects/<project>/`, `/about/`. |
-| `src/styles/global.css` | Design tokens (colours, fonts, spacing, paper grid) and base styles. |
+| `src/pages/` | Routes: `/`, `/photography/`, `/photography/<series>/`, `/projects/`, `/projects/<project>/`, `/about/`, `/gear/`, and the 404 page. |
+| `src/styles/global.css` | Design tokens (colours, fonts, spacing) and base styles. |
 
 Content is separate from display: adding or editing work never requires touching components.
 
@@ -43,7 +43,7 @@ title: What We Leave Behind
 summary: One line shown in the index and in search results.
 order: 1            # sort order in lists
 featured: true      # show in "Selected work" on the homepage
-placeholder: false  # remove the red PLACEHOLDER badge
+placeholder: false  # set true to show a "Placeholder" badge
 cover:
   src: ../../assets/photography/wwlb/01.jpg
   alt: Describe the photograph for screen readers.
@@ -62,7 +62,7 @@ Gallery layout follows the images: landscapes stand alone at full width, two con
 
 **Homepage photographs:** the homepage shows the first four images of each featured series' `images` list (skipping the hero). Reorder the list to change them.
 
-**Homepage hero:** change the import and `alt` in `src/data/site.ts` and set `placeholder: false`.
+**Homepage hero:** change the import and `alt` in `src/data/site.ts`.
 
 ## Adding a project
 
@@ -77,14 +77,11 @@ Create `src/content/projects/<name>.md`. Frontmatter:
 
 The Markdown body is the write-up: headings, prose, and inline images (`![alt](../../assets/projects/x/diagram.png)`) for CAD renders, diagrams, screenshots and process photos. Inline images are optimised too.
 
-## Removing placeholders
+## Placeholders
 
-Search for `placeholder: true` and `PLACEHOLDER` in `src/`. Files to finish:
+Projects with `placeholder: true` show a badge and use a stand-in image from `src/assets/placeholders/`. When a project has real images, point its `cover` at them, remove the flag, and delete any stand-in nothing references.
 
-- `src/data/site.ts` — hero image, `contact` list
-- `src/pages/about.astro` — biography
-- `src/content/**` — all records; `photography/placeholder-series.md` is a demo record and can be deleted
-- `src/assets/placeholders/` — delete once nothing references it (the build fails if something still does, which is a useful check). `npm run placeholders` regenerates them.
+Contact details go in `contact` in `src/data/site.ts`; the About page shows them once the list is not empty.
 
 ## Visual system
 
@@ -102,7 +99,9 @@ This repository is connected to a Cloudflare **Worker** named `portfolio`, using
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
 - Static asset directory: `./dist`
-- Node.js: version 22 or later
+- Node.js: version 22.18 or later
+
+GitHub Actions (`.github/workflows/check.yml`) runs the tests, build and type check on every push. It reports problems but does not stop Cloudflare from deploying.
 
 The production domain remains independent of this design work. Do not alter the Worker name or DNS while updating the design.
 

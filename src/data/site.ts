@@ -7,16 +7,14 @@ export const site = {
   lang: 'en',
   description:
     'Photography, product design, mechanical engineering, software and experiments by Axel Tidehorn.',
-  disciplines: ['Photography', 'Product design', 'Engineering', 'Software'],
   nav: [
-    { href: '/photography/', label: 'Photography', code: '01' },
-    { href: '/projects/', label: 'Projects', code: '02' },
-    { href: '/about/', label: 'About', code: '03' },
+    { href: '/photography/', label: 'Photography' },
+    { href: '/projects/', label: 'Projects' },
+    { href: '/about/', label: 'About' },
   ],
   hero: {
     image: hero,
     alt: 'Black-and-white photograph looking through a dense forest, with tall trunks receding into a softly lit clearing.',
-    placeholder: false,
   },
   // Leave empty until verified contact details exist; the About page shows a placeholder instead.
   contact: [] as { label: string; href: string }[],

@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { site } from '../data/site';
-interface Props { compact?: boolean; sheet?: string; }
+interface Props { compact?: boolean; }
 const { compact = false } = Astro.props;
 const path = Astro.url.pathname;
 ---

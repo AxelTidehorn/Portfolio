@@ -10,9 +10,8 @@ interface Props {
   description?: string;
   image?: ImageMetadata; // social share image
   compact?: boolean;
-  sheet?: string;
 }
-const { title, description = site.description, image, compact, sheet } = Astro.props;
+const { title, description = site.description, image, compact } = Astro.props;
 const fullTitle = title ? `${title} — ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : undefined;
@@ -36,9 +35,9 @@ const og = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : 
     {og && <meta property="og:image" content={new URL(og.src, Astro.site)} />}
     <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'} />
   </head>
-  <body class:list={{ quiet: compact }}>
+  <body>
     <a class="skip" href="#main">Skip to content</a>
-    <TitleBlock compact={compact} sheet={sheet} />
+    <TitleBlock compact={compact} />
     <main id="main">
       <slot />
     </main>

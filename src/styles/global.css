@@ -10,7 +10,6 @@
   --ink-2: #55534e;
   --rule: #252420;
   --rule-soft: rgb(37 36 32 / 0.24);
-  --w-outline: 2px;
   --w-div: 1px;
   --accent: #f04b23; /* International orange, used as one strong editorial surface */
   --accent-ink: #ab2d10; /* accessible text and hover treatment on paper */
@@ -87,23 +86,7 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
   border-width: var(--rt, 0px) var(--rr, 0px) var(--rb, 0px) var(--rl, 0px);
   pointer-events: none;
 }
-.rule--construction { --rule-c: var(--rule-soft); }
-.sec-head {
-  --rt: 2px;
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  padding-top: 12px;
-  margin-bottom: 24px;
-}
-.sec-head h1, .sec-head h2 { margin: 0; flex: 1; }
 
-/* Existing responsive image wrappers: never crop or recolour photography. */
-.snap { container-type: inline-size; }
-.snap > div { height: round(up, min(100cqw * var(--r), var(--snap-max, 100000px)), 8px); }
-@supports not (height: round(up, 10px, 8px)) {
-  .snap > div { height: auto; }
-}
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: 8px 16px; z-index: 10; }
 .skip:focus { left: 0; }

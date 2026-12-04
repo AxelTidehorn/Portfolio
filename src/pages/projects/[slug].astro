@@ -2,7 +2,7 @@
 import SectionHead from '../../components/SectionHead.astro';
 // Flexible project template: title block with metadata, cover, Markdown body
 // (prose, CAD renders, diagrams, process images inline), then an optional gallery.
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
@@ -15,13 +15,14 @@ export async function getStaticPaths() {
 const { entry, next } = Astro.props;
 const { Content } = await render(entry);
 const { title, summary, disciplines, status, cover, gallery, meta, links, placeholder } = entry.data;
+const full = await getImage({ src: cover.src, width: Math.min(cover.src.width, 2560), quality: 88 });
 const rows = [
   ...(disciplines.length ? [{ label: 'Discipline', value: disciplines.join(', ') }] : []),
   ...(status ? [{ label: 'Status', value: status }] : []),
   ...meta,
 ];
 ---
-<Base title={title} description={summary} image={cover.src} sheet={`Projects / ${title}`}>
+<Base title={title} description={summary} image={cover.src}>
   <article class="wrap">
     <SectionHead title={title}>
       <a class="action" href="/projects/">All projects <span aria-hidden="true">→︎</span></a>
@@ -39,7 +40,7 @@ const rows = [
     </div>
 
     <figure class="cover">
-      <a href={cover.src.src} aria-label={`Open full-size image: ${cover.alt}`}>
+      <a href={full.src} aria-label={`Open full-size image: ${cover.alt}`}>
         <Image src={cover.src} alt={cover.alt} widths={[800, 1200, 1800, 2400]} sizes="(min-width: 1600px) 1520px, 100vw" quality={85} loading="eager" />
       </a>
     </figure>
@@ -53,7 +54,7 @@ const rows = [
     {gallery.length > 0 && <Gallery images={gallery} label={`${title} — images`} />}
 
     {next.id !== entry.id && (
-      <nav class="next rule" aria-label="Projects">
+      <nav class="next" aria-label="Projects">
         <a class="action" href={`/projects/${next.id}/`}>Next project: {next.data.title} <span aria-hidden="true">→︎</span></a>
       </nav>
     )}

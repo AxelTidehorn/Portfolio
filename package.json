@@ -8,7 +8,6 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "placeholders": "node scripts/make-placeholders.mjs",
     "test": "node --test src/lib/*.test.ts"
   },
   "dependencies": {
