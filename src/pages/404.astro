@@ -1,10 +1,13 @@
 ---
+import SectionHead from '../components/SectionHead.astro';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Not found" sheet="Not found">
-  <div class="wrap prose">
-    <h1>Page not found</h1>
-    <p><a href="/">Back to home <span class="arrow-icon" aria-hidden="true">→︎</span></a></p>
-    <p>Or go to <a href="/photography/">Photography</a> or <a href="/projects/">Projects</a>.</p>
+  <div class="wrap">
+    <SectionHead title="Page not found">
+      <a class="action" href="/">Back to home <span aria-hidden="true">→︎</span></a>
+      <a class="action" href="/photography/">Photography <span aria-hidden="true">→︎</span></a>
+      <a class="action" href="/projects/">Projects <span aria-hidden="true">→︎</span></a>
+    </SectionHead>
   </div>
 </Base>

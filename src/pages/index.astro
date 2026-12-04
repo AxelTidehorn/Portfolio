@@ -1,4 +1,5 @@
 ---
+import SectionHead from '../components/SectionHead.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
@@ -31,13 +32,10 @@ const ratio = (image: { width: number; height: number }) => `--r: ${(image.width
     </section>
 
     <section id="photography" aria-labelledby="photography-title">
-      <header class="head">
-        <h2 id="photography-title">Photography<b aria-hidden="true">.</b></h2>
-        <div class="head__side">
+      <SectionHead level="h2" id="photography-title" title="Photography">
           <span class="label">{series.reduce((n, work) => n + work.images.length, 0)} photographs</span>
           <a class="action" href="/photography/">View all photographs <span aria-hidden="true">→︎</span></a>
-        </div>
-      </header>
+      </SectionHead>
       {series.map((work) => (
         <div class="series">
           <div class="series__head">
@@ -58,13 +56,10 @@ const ratio = (image: { width: number; height: number }) => `--r: ${(image.width
     </section>
 
     <section id="projects" aria-labelledby="projects-title">
-      <header class="head">
-        <h2 id="projects-title">Projects<b aria-hidden="true">.</b></h2>
-        <div class="head__side">
+      <SectionHead level="h2" id="projects-title" title="Projects">
           <span class="label">{projects.length} projects</span>
           <a class="action" href="/projects/">View all projects <span aria-hidden="true">→︎</span></a>
-        </div>
-      </header>
+      </SectionHead>
       {featured.map((work) => (
         <article class="project">
           <a class="project__image" href={work.href} tabindex="-1">
@@ -124,14 +119,12 @@ const ratio = (image: { width: number; height: number }) => `--r: ${(image.width
 <style>
 /* One grid: a 2/3 field and a 1/3 column. Every side note, status and action starts on that axis.
    Type has four roles only: section word, title (condensed heavy), text (regular), data (mono). */
-.home { --pad: clamp(16px, 2.4vw, 36px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 4vw, 56px); }
+.home { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 4vw, 56px); }
 .home section { scroll-margin-top: 16px; }
 
 h1, h2, h3, .list strong { font-weight: 820; font-stretch: 68%; letter-spacing: -.015em; }
 h3, .list strong { font-size: clamp(28px, 3vw, 44px); line-height: 1; margin: 0 0 8px; }
 p { margin: 0; font-size: 17px; line-height: 1.4; }
-.action { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; border-top: 2px solid currentColor; font-size: 17px; font-weight: 700; text-decoration: none; }
-.action:hover { color: inherit; text-decoration: underline; }
 
 .intro { display: grid; grid-template-columns: minmax(0, 1fr); }
 .intro__photo img { width: 100%; height: auto; }
@@ -141,12 +134,6 @@ p { margin: 0; font-size: 17px; line-height: 1.4; }
 .intro h1 span { display: block; }
 .intro h1 b { color: var(--paper); font-weight: inherit; }
 
-/* Section openers: the rule is black over the 2/3 field and orange over the 1/3 column,
-   marking the grid everything below is set on. The orange full stop matches the name and "Explore." */
-.head { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--ink); }
-.head h2 { margin: 0; padding: 14px 0 12px; border-top: 14px solid var(--ink); font-size: clamp(50px, 8.6vw, 136px); line-height: .88; letter-spacing: -.03em; font-stretch: 66%; }
-.head h2 b { color: var(--accent); font-weight: inherit; }
-.head__side { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; border-top: 6px solid var(--accent); padding-top: 10px; }
 .series__head { padding: 14px 0 18px; }
 
 .row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -188,8 +175,7 @@ h3.others { margin: 40px 0 0; padding-bottom: 10px; border-bottom: 2px solid var
 :global(body:has(.closing) > footer.wrap) { display: none; }
 
 @media (min-width: 900px) {
-  .head__side { border-top-width: 14px; padding-left: var(--pad); }
-  .intro, .project, .row, .head { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .intro, .project, .row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .row { column-gap: 0; }
   .row__side { padding-left: var(--pad); }
   .intro__photo img { height: 100%; object-fit: contain; }

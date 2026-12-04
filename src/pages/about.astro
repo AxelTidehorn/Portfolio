@@ -1,4 +1,5 @@
 ---
+import SectionHead from '../components/SectionHead.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
@@ -6,13 +7,9 @@ import portrait from '../assets/profile/axel-tidehorn.png';
 ---
 <Base title="About" description={`About ${site.name}, photographer and design engineer.`} sheet="About">
   <div class="wrap about">
-    <header class="about-hero">
+    <SectionHead title="About" />
+    <div class="about-hero">
       <div class="about-hero__copy">
-        <div class="about-hero__eyebrow">
-          <span class="label">About / 01</span>
-          <span class="label">Axel Tidehorn / Sweden</span>
-        </div>
-        <h1>About<span aria-hidden="true">.</span></h1>
         <p class="intro">I'm Axel, a photographer and design engineer based in Sweden. I work across mechanical design, software, and practical experiments, with photography running through much of what I do.</p>
       </div>
 
@@ -32,12 +29,10 @@ import portrait from '../assets/profile/axel-tidehorn.png';
           <span class="label">Photography / Design / Engineering</span>
         </figcaption>
       </figure>
-    </header>
+    </div>
 
     <section class="about-body" aria-label="More about Axel">
-      <div class="about-body__aside">
-        <span class="label">Practice / 02</span>
-      </div>
+      <h2 class="about-body__aside">Practice</h2>
 
       <div class="prose about-prose">
         <p>I like making things, understanding how they work, and refining the details. That might mean developing a browser-based tool for film negatives, constructing a sewing pattern, or working on a physical prototype. I photograph both digitally and on film, and I'm drawn to images with a sense of place, material, and imperfection.</p>
@@ -65,26 +60,11 @@ import portrait from '../assets/profile/axel-tidehorn.png';
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.85fr);
     gap: clamp(34px, 7vw, 112px);
-    align-items: center;
-    padding: clamp(12px, 2vw, 24px) 0 clamp(56px, 8vw, 112px);
+    align-items: start;
+    padding: 32px 0 clamp(56px, 8vw, 112px);
     border-bottom: 2px solid var(--ink);
   }
   .about-hero__copy { min-width: 0; }
-  .about-hero__eyebrow {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-  }
-  .about-hero h1 {
-    margin: clamp(38px, 5vw, 76px) 0 clamp(26px, 4vw, 48px);
-    font-size: clamp(64px, 9.5vw, 144px);
-    line-height: 0.82;
-    letter-spacing: -0.065em;
-    font-weight: 820;
-    font-stretch: 74%;
-  }
-  .about-hero h1 span { color: var(--accent); }
   .intro {
     max-width: 620px;
     font-size: clamp(21px, 2.2vw, 29px);
@@ -134,7 +114,7 @@ import portrait from '../assets/profile/axel-tidehorn.png';
     gap: 24px var(--gap);
     padding-top: clamp(48px, 7vw, 96px);
   }
-  .about-body__aside { padding-top: 6px; }
+  .about-body__aside { margin: 0; font-size: clamp(32px, 3.4vw, 52px); font-weight: 820; font-stretch: 68%; line-height: 1; }
   .about-prose { max-width: 760px; }
   .about__links {
     margin: 32px 0 0;
@@ -158,13 +138,10 @@ import portrait from '../assets/profile/axel-tidehorn.png';
       align-items: start;
     }
     .about-hero__copy { max-width: 760px; }
-    .about-hero h1 { margin-top: 34px; }
     .about-portrait { width: min(72%, 520px); }
   }
   @media (max-width: 600px) {
     .about-hero { gap: 30px; padding-bottom: 52px; }
-    .about-hero__eyebrow .label:last-child { display: none; }
-    .about-hero h1 { font-size: clamp(60px, 17vw, 88px); margin: 34px 0 22px; }
     .intro { font-size: clamp(20px, 5.4vw, 24px); }
     .about-portrait { width: min(76%, 320px); margin: 0 auto 12px; }
     /* Keep the orange offset behind the photograph, not beneath its caption. */
@@ -172,7 +149,6 @@ import portrait from '../assets/profile/axel-tidehorn.png';
     .about-portrait figcaption { gap: 5px 10px; }
     .about-portrait figcaption .label { font-size: 9px; }
     .about-body { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 42px; }
-    .about-body__aside { border-top: 1px solid var(--rule-soft); padding-top: 10px; }
     .about-prose { font-size: 16px; }
     .about__links { margin-top: 28px; }
     .about__links a { font-size: 17px; }

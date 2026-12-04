@@ -1,4 +1,5 @@
 ---
+import SectionHead from '../../components/SectionHead.astro';
 // Flexible project template: title block with metadata, cover, Markdown body
 // (prose, CAD renders, diagrams, process images inline), then an optional gallery.
 import { Image } from 'astro:assets';
@@ -22,10 +23,11 @@ const rows = [
 ---
 <Base title={title} description={summary} image={cover.src} sheet={`Projects / ${title}`}>
   <article class="wrap">
-    <a class="label back" href="/projects/"><span class="arrow-icon" aria-hidden="true">←︎</span> Projects</a>
-    <header class="block">
+    <SectionHead title={title}>
+      <a class="action" href="/projects/">All projects <span aria-hidden="true">→︎</span></a>
+    </SectionHead>
+    <div class="block">
       <div class="block__title">
-        <h1>{title}</h1>
         <p>{summary}</p>
         {placeholder && <span class="badge">Placeholder</span>}
       </div>
@@ -34,7 +36,7 @@ const rows = [
           {rows.map((r) => (<div><dt class="label">{r.label}</dt><dd>{r.value}</dd></div>))}
         </dl>
       )}
-    </header>
+    </div>
 
     <figure class="cover snap" style={`--r: ${cover.src.height / cover.src.width}; --snap-max: 85vh`}>
       <div><Image src={cover.src} alt={cover.alt} widths={[800, 1200, 1800, 2400]} sizes="(min-width: 1600px) 1520px, 100vw" quality={85} loading="eager" /></div>
@@ -43,27 +45,23 @@ const rows = [
     <div class="body prose"><Content /></div>
 
     {links.length > 0 && (
-      <ul class="links">{links.map((l) => <li><a href={l.href} rel="noopener">{l.label} <span class="arrow-icon" aria-hidden="true">↗︎</span></a></li>)}</ul>
+      <ul class="links">{links.map((l) => <li><a class="action" href={l.href} rel="noopener">{l.label} <span class="arrow-icon" aria-hidden="true">↗︎</span></a></li>)}</ul>
     )}
 
     {gallery.length > 0 && <Gallery images={gallery} label={`${title} — images`} />}
 
     {next.id !== entry.id && (
       <nav class="next rule" aria-label="Projects">
-        <span class="label">Next project</span>
-        <a href={`/projects/${next.id}/`}>{next.data.title} <span class="arrow-icon" aria-hidden="true">→︎</span></a>
+        <a class="action" href={`/projects/${next.id}/`}>Next project: {next.data.title} <span aria-hidden="true">→︎</span></a>
       </nav>
     )}
   </article>
 </Base>
 
 <style>
-  .back { display: block; width: fit-content; margin-bottom: 16px; text-decoration: none; }
-  /* Manual-inspired editorial project opener: a bold heading and factual metadata, not a drawing title block. */
   .block {
     display: grid;
     gap: 24px;
-    border-top: 3px solid var(--ink);
     border-bottom: 1px solid var(--rule-soft);
     padding: clamp(18px, 2.8vw, 36px) 0;
     margin-bottom: 32px;
@@ -74,13 +72,14 @@ const rows = [
   dt { margin: 0; }
   dd { margin: 0; font-weight: 620; line-height: 1.3; }
   @media (min-width: 900px) {
-    .block { grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.8fr); gap: 48px; }
+    .block { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0; }
+    .block__meta { padding-left: var(--pad); }
     .block__meta { border-top: 0; }
   }
   .cover { margin: 0 0 40px; }
   .cover img { max-height: 85vh; width: auto; }
   .body { margin-bottom: 40px; }
   .links { list-style: none; padding: 0; margin: 0 0 40px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
-  .next { --rt: var(--w-div); display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--space); padding-top: 16px; }
-  .next a { font-size: 20px; font-weight: 650; text-decoration: none; }
+  .links li { flex: 1 1 240px; }
+  .next { margin-top: var(--space); }
 </style>

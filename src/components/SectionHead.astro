@@ -1,0 +1,22 @@
+---
+// The site's section opener: black rule over the 2/3 field, orange over the 1/3 column,
+// condensed title with an orange full stop. Anything passed as a child sits in the side column.
+interface Props { title: string; id?: string; level?: 'h1' | 'h2'; }
+const { title, id, level: Title = 'h1' } = Astro.props;
+---
+<header class="head">
+  <Title id={id}>{title}<b aria-hidden="true">.</b></Title>
+  <div class="head__side"><slot /></div>
+</header>
+
+<style>
+  .head { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--ink); }
+  .head h1, .head h2 { margin: 0; padding: 14px 0 12px; border-top: 14px solid var(--ink); font-size: clamp(50px, 8.6vw, 136px); font-weight: 820; font-stretch: 66%; line-height: .88; letter-spacing: -.03em; overflow-wrap: anywhere; }
+  .head b { color: var(--accent); font-weight: inherit; }
+  .head__side { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; border-top: 6px solid var(--accent); padding-top: 10px; }
+  .head__side > :global(.label:last-child) { margin-bottom: 12px; }
+  @media (min-width: 900px) {
+    .head { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+    .head__side { border-top-width: 14px; padding-left: var(--pad); }
+  }
+</style>
