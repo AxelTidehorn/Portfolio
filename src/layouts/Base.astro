@@ -39,7 +39,7 @@ const og = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : 
   <body class:list={{ quiet: compact, 'homepage-presentation': sheet === 'Index' }}>
     <a class="skip" href="#main">Skip to content</a>
     <TitleBlock compact={compact} sheet={sheet} />
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="wrap">
@@ -47,18 +47,31 @@ const og = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : 
         <span class="label">© {site.name}</span>
         <nav class="foot__socials" aria-label="Social media">
           {site.socials.map((social) => (
-            <a class="label" href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a>
+            <a class="label" href={social.href} target="_blank" rel="noopener noreferrer">{social.label} <span class="arrow-icon" aria-hidden="true">↗︎</span><span class="visually-hidden"> (opens in new tab)</span></a>
           ))}
         </nav>
         <span class="label">{site.url.replace('https://', '')}</span>
         <a class="label" href="#main">Top <span class="arrow-icon" aria-hidden="true">↑︎</span></a>
       </div>
     </footer>
+    <script>
+        // The homepage scrolls inside <main>, so keys pressed with nothing focused would do nothing.
+        const main = document.getElementById('main')!;
+        const isHome = document.body.classList.contains('homepage-presentation');
+        const steps: Record<string, number> = { ArrowDown: 0.1, ArrowUp: -0.1, PageDown: 1, PageUp: -1, ' ': 1, Home: -99, End: 99 };
+        document.addEventListener('keydown', (event) => {
+          if (!isHome || event.target !== document.body || event.altKey || event.ctrlKey || event.metaKey || !(event.key in steps)) return;
+          event.preventDefault();
+          const direction = event.key === ' ' && event.shiftKey ? -1 : 1;
+          main.scrollBy({ top: direction * steps[event.key] * main.clientHeight });
+        });
+      </script>
   </body>
 </html>
 
 <style>
   main { padding-bottom: var(--space); }
+  main:focus { outline: none; }
   .foot {
     --rt: var(--w-div);
     display: flex; justify-content: space-between; align-items: center;
@@ -93,14 +106,14 @@ const og = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : 
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior-y: contain;
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: y proximity;
     scroll-padding-block: 0;
   }
   :global(body.homepage-presentation) > footer.wrap { display: none; }
 
   /* On short viewports, the individual slide contents can flow and be read
      in full rather than being clipped to a screen-height rectangle. */
-  @media (max-height: 570px), (prefers-reduced-motion: reduce) {
+  @media (max-height: 640px), (prefers-reduced-motion: reduce) {
     :global(body.homepage-presentation) main { scroll-snap-type: none; }
   }
 </style>

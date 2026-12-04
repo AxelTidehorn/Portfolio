@@ -1,6 +1,6 @@
 ---
-title: Photographic Library
-summary: A growing selection from my personal photographic archive.
+title: Selected photographs
+summary: Digital and film photographs with a sense of place, material and imperfection.
 order: 1
 featured: true
 placeholder: false
@@ -9,14 +9,16 @@ cover:
   alt: "A wide view across a mountain valley, with a river, rocky foreground and snow-streaked peaks."
 images:
   - src: ../../assets/photography/IMG_5836.jpeg
-    alt: "Photograph from Axel Tidehorn's personal archive."
+    alt: "A wide view across a mountain valley, with a river, rocky foreground and snow-streaked peaks."
   - src: ../../assets/photography/IMG_0383.jpeg
-    alt: "Photograph from Axel Tidehorn's personal archive."
+    alt: "A dark vintage car seen from the side, with a red cloth visible through its rear window."
+  - src: ../../assets/photography/IMG_5429.jpeg
+    alt: "Green foliage reflected in a still forest stream, with a dark branch across the water."
+  - src: ../../assets/photography/66FC8923-378D-4C06-8902-BD905B5793A8-98351-0000129387B655ED.jpeg
+    alt: "Black-and-white view through a window, with paper lamps and glass bottles layered over reflections."
   - src: ../../assets/photography/IMG_3418.jpeg
     alt: "Photograph from Axel Tidehorn's personal archive."
   - src: ../../assets/photography/IMG_4276.jpeg
-    alt: "Photograph from Axel Tidehorn's personal archive."
-  - src: ../../assets/photography/IMG_5429.jpeg
     alt: "Photograph from Axel Tidehorn's personal archive."
   - src: ../../assets/photography/IMG_5943.jpeg
     alt: "Photograph from Axel Tidehorn's personal archive."
@@ -69,8 +71,6 @@ images:
   - src: ../../assets/photography/4593CFFF-8802-4007-8A7F-FCCF351B79AD-11597-000002BD3A632A43.jpeg
     alt: "Photograph from Axel Tidehorn's personal archive."
   - src: ../../assets/photography/50D6E85A-B74A-4486-A135-A37D2D931B15-68826-00000C09E0CB99B6.jpeg
-    alt: "Photograph from Axel Tidehorn's personal archive."
-  - src: ../../assets/photography/66FC8923-378D-4C06-8902-BD905B5793A8-98351-0000129387B655ED.jpeg
     alt: "Photograph from Axel Tidehorn's personal archive."
   - src: ../../assets/photography/84CA18A3-9FAF-4DFD-BAC6-4C0B9BD2E9AC-80752-0000094A0A41E9A2.jpeg
     alt: "Photograph from Axel Tidehorn's personal archive."

@@ -14,7 +14,7 @@ npm test          # unit tests (node --test)
 
 | Path | What it is |
 | --- | --- |
-| `src/data/site.ts` | Site name, nav, homepage hero + intro, contact list. |
+| `src/data/site.ts` | Site name, nav, homepage hero, contact list. |
 | `src/content/photography/*.md` | One file per photographic series. |
 | `src/content/projects/*.md` | One file per project. Markdown body = project write-up. |
 | `src/content.config.ts` | Schema for both collections (fields and defaults). |
@@ -60,6 +60,8 @@ Optional short statement about the series (Markdown).
 
 Gallery layout follows the images: landscapes stand alone at full width, two consecutive portraits are paired side by side at equal height. Reorder `images` to change the sequence.
 
+**Homepage photographs:** after a featured series' cover, the homepage shows the next three images in its `images` list, one per screen. Reorder the list to change them.
+
 **Homepage hero:** change the import and `alt` in `src/data/site.ts` and set `placeholder: false`.
 
 ## Adding a project
@@ -79,7 +81,7 @@ The Markdown body is the write-up: headings, prose, and inline images (`![alt](.
 
 Search for `placeholder: true` and `PLACEHOLDER` in `src/`. Files to finish:
 
-- `src/data/site.ts` — hero image, intro text, `contact` list
+- `src/data/site.ts` — hero image, `contact` list
 - `src/pages/about.astro` — biography
 - `src/content/**` — all records; `photography/placeholder-series.md` is a demo record and can be deleted
 - `src/assets/placeholders/` — delete once nothing references it (the build fails if something still does, which is a useful check). `npm run placeholders` regenerates them.
