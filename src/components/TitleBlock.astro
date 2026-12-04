@@ -1,11 +1,9 @@
 ---
 import Logo from './Logo.astro';
 import { site } from '../data/site';
-interface Props { compact?: boolean; }
-const { compact = false } = Astro.props;
 const path = Astro.url.pathname;
 ---
-<header class:list={['masthead', { 'masthead--compact': compact }]}>
+<header class="masthead">
   <div class="wrap masthead__inner">
     <a class="masthead__identity" href="/" aria-label={`${site.name}, home`}>
       <span class="masthead__mark"><Logo /></span>
@@ -41,7 +39,6 @@ const path = Astro.url.pathname;
     content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
     height: 6px; background: var(--accent);
   }
-  .masthead--compact .masthead__mark { width: 38px; height: 38px; }
   @media (max-width: 480px) {
     .masthead__inner { min-height: 70px; }
     .masthead__nav { gap: clamp(10px, 3vw, 20px); }

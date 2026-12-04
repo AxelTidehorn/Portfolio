@@ -16,7 +16,7 @@ const { entry, next } = Astro.props;
 const { Content } = await render(entry);
 const { title, summary, images, placeholder } = entry.data;
 ---
-<Base title={title} description={summary} image={entry.data.cover.src} compact>
+<Base title={title} description={summary} image={entry.data.cover.src}>
   <div class="wrap series-page">
     <SectionHead title={title}>
       <span class="label">{images.length} photographs</span>

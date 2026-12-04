@@ -9,9 +9,8 @@ interface Props {
   title?: string;
   description?: string;
   image?: ImageMetadata; // social share image
-  compact?: boolean;
 }
-const { title, description = site.description, image, compact } = Astro.props;
+const { title, description = site.description, image } = Astro.props;
 const fullTitle = title ? `${title} — ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : undefined;
@@ -37,7 +36,7 @@ const og = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : 
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <TitleBlock compact={compact} />
+    <TitleBlock />
     <main id="main">
       <slot />
     </main>
